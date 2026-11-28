@@ -2,7 +2,7 @@
 
 **Product:** CMsoft Import for TiaPortal (formerly TIA Portal Import) — Visual Studio Code extension (`MariuszCzyrnek.tia-import`)
 **Seller:** Mariusz Czyrnek CM-SOFT, trading as CMsoft, Kornatka 23, 32-410 Dobczyce, Poland, NIP (VAT-ID) PL 894-253-07-59 — `office@cmsoft.com.pl`, <https://shop.cmsoft.com.pl>
-**Version:** 1.3 — 2026-10-12
+**Version:** 1.4 — 2026-11-27
 
 These Terms of Sale govern the purchase of paid plans for the Software. Use of
 the Software itself is governed by the [End User License Agreement](LICENSE.md)
@@ -31,32 +31,59 @@ it takes the payment, handles taxes and issues the invoice in its own name
 ## 3. Conclusion of the contract
 
 The contract is concluded when the Seller (or the payment provider) confirms
-your order. Every license is a single-Seat license: it covers one workstation.
-Prices shown are per license, for the stated billing period, and are exclusive
+your order. Each Seat of a license covers one workstation; a license has one
+Seat unless the order names more. An order for several Seats gives one license
+with that many Seats. Prices shown are per Seat, for the stated
+billing period, and are exclusive
 of VAT unless stated otherwise. VAT is added where required; for EU business
 customers with a valid VAT-ID, the reverse-charge mechanism may apply.
+
+During a subscription you can change the number of its Seats in the license
+panel of the extension. The panel shows the amount before you confirm. Added
+Seats are charged at once, in proportion to the rest of the current billing
+period; each renewal is then charged for the new number of Seats. Seats that no
+workstation holds can be removed the same way; the unused part of the current
+billing period is credited against your next payment. A license bought for a
+fixed term without renewal keeps the number of Seats it was bought with.
 
 ## 4. Delivery and activation
 
 After payment is confirmed, a license key is delivered to the e-mail address you
 provided, normally within one business day. The key unlocks Paid Features on one
-workstation for the purchased term. Activation binds the license to that
-workstation. Deactivating the license in the extension removes the key from the
-workstation but does not release its Seat on the license server; to move the
-license to another workstation, contact the Seller (Section 12).
+workstation per Seat for the purchased term. Activation binds a Seat to that
+workstation. If the license panel was closed before the payment was confirmed,
+**Refresh license status** in the license panel fetches the license.
 
-An organisation that needs several workstations orders one license per
-workstation and names a contact person who manages the assignment of its
-licenses and the billing relationship and keeps the organisation's billing data
-up to date. The rules for assigning licenses to named individuals are set out in
-Section 2 of the EULA.
+You can move a Seat to another workstation yourself: release it in the license
+panel of the extension, or — when the previous workstation is not available —
+activate the license on the new workstation with the e-mail address, company and
+country given at the purchase and a confirmation code sent to the e-mail address
+of the license; the previous workstation then loses the license at its next
+connection. A Seat can change workstations up to three times in 30 days; for
+more, contact the Seller (Section 12). Free trials cannot be moved.
+
+The extension confirms the license with the Seller's license server at every
+start and periodically while it runs. A license works without a connection for
+up to 30 days after the last confirmation, unless the Seller issued it for
+offline use. If more workstations use a license at the same time than it has
+Seats, the license is blocked automatically until the Seller has reviewed the
+case; contact the Seller with the license number the extension shows — the
+Seller answers within two business days (Section 2 of the EULA).
+
+An organisation that needs several workstations orders one Seat per workstation
+(in one order, or added to its subscription later) and names a contact person who manages the assignment of its Seats and the
+billing relationship and keeps the organisation's billing data up to date. The
+rules for assigning Seats to named individuals are set out in Section 2 of the
+EULA.
 
 ## 5. Subscription term, renewal and cancellation
 
 1. Subscriptions run for the period selected at purchase (for example monthly or
    annual) and renew automatically for the same period unless cancelled.
-2. You may cancel at any time with effect from the end of the current billing
-   period; access to Paid Features continues until then.
+2. You may cancel at any time — in the license panel of the extension
+   (**Cancel subscription**) or from the link in Paddle's receipt — with effect
+   from the end of the current billing period; access to Paid Features
+   continues until then.
 3. Prices for renewals may change; you will be notified at least 30 days before
    a price change takes effect and may cancel before it applies.
 4. If a payment fails or a subscription expires, Paid Features stop working.

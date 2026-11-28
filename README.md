@@ -3,7 +3,7 @@
 🌐 **[www.cmsoft.com.pl](https://www.cmsoft.com.pl)** — all CMsoft extensions, the shop and contact
 
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-4.12.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-4.13.0-blue)](CHANGELOG.md)
 <!-- /VERSION-BADGE -->
 
 [![VS Code](<https://img.shields.io/badge/VS%20Code-%3E%3D1.95.0-blue?logo=visualstudiocode>)](https://code.visualstudio.com/)
@@ -43,7 +43,7 @@
 
 - **FREE limits:** one operation is one command — a whole device or project import, a folder export, one AI tool call. It counts every block, tag table, data type, watch table and technology object it reads from or writes to TIA Portal; an operation with more than 10 objects is refused before anything is changed (import or export a smaller folder or single objects). After an operation the next import or export is available 15 minutes later.
 - **14-day free trial**, no payment details needed: **CMsoft Import for TiaPortal: Manage License / Subscription** → *Try for free*.
-- Subscription (monthly or yearly, renews automatically): **CMsoft Import for TiaPortal: Buy License** — prices on the [pricing page](https://extensions.cmsoft.com.pl/pricing?product=tia-import). A license covers one Seat (one named user on one activated workstation).
+- Subscription (monthly or yearly, renews automatically): **CMsoft Import for TiaPortal: Buy License** — prices on the [pricing page](https://extensions.cmsoft.com.pl/pricing?product=tia-import). Each Seat covers one named user on one activated workstation; one purchase can cover several computers (one license with that many Seats).
 - The license is shown in the shared **CMsoft** status bar item (one item for all installed CMsoft extensions) and in the **License** row of the *Connection* view; both open the license panel. Without a license the extension stays in FREE — nothing is deleted when a trial or a license ends.
 
 ---
