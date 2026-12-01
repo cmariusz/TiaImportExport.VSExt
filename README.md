@@ -3,7 +3,7 @@
 🌐 **[www.cmsoft.com.pl](https://www.cmsoft.com.pl)** — all CMsoft extensions, the shop and contact
 
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-4.13.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-4.14.0-blue)](CHANGELOG.md)
 <!-- /VERSION-BADGE -->
 
 [![VS Code](<https://img.shields.io/badge/VS%20Code-%3E%3D1.95.0-blue?logo=visualstudiocode>)](https://code.visualstudio.com/)
@@ -181,19 +181,22 @@ The extension runs a built-in **MCP server** (Model Context Protocol, Streamable
 | Requirement          | Version                                         |
 | -------------------- | ----------------------------------------------- |
 | **OS**         | Windows 10 / 11                                 |
-| **TIA Portal** | V17, V18, V19, V20 or V21 with Openness license |
+| **TIA Portal** | V17, V18, V19, V20, V21 or V21.1 with Openness license |
 | **.NET**       | .NET Framework 4.8 (part of Windows 10 / 11)    |
 | **VS Code**    | ≥ 1.95.0                                       |
 
 Nothing else needs to be installed — no Node.js, npm or build tools: the extension comes ready to run, and VS Code provides its runtime.
 
-> A single VSIX supports **TIA Portal V17, V18, V19, V20 and V21** — pick the active version via the **TIA Portal** entry of the Connection panel (or the `tiaImport.tiaPortalVersion` setting). Newer Openness features degrade gracefully on older versions:
+> A single VSIX supports **TIA Portal V17, V18, V19, V20, V21 and V21.1** — pick the active version via the **TIA Portal** entry of the Connection panel (or the `tiaImport.tiaPortalVersion` setting). Newer Openness features degrade gracefully on older versions:
 >
 > - **SD format** (`.s7dcl` / `.s7res`) requires **V20+**. On V17–V19 the extension automatically falls back to XML for LAD/FBD/STL blocks; SCL blocks continue to export as `.scl`.
 > - **Cross-reference dump** (`tia_export_cross_references`) requires **V18+**. **Heads-up:** building a full cross-reference table is performed by TIA Portal itself and can take **several minutes — sometimes 10 min+ on large PLCs** (thousands of blocks, large fault-tolerant projects). Progress is logged line-by-line in the *CMsoft Import for TiaPortal* output channel; the operation is non-blocking, so other imports/compiles continue normally.
 > - **Software Units** require **V18+**; on V17 unit commands report `supported:false`.
 > - **WinCC Unified** screen/tag-table **groups** and tag-table tag export require **V18+**; on V17 only root-level screens and tag tables are exported. WinCC Unified **script modules** require **V19+**, **text lists** **V20+**, **graphic lists** **V21+**.
 > - **CAx / AutomationML HW Config** is available on all supported versions.
+> - **TIA Portal V21.1** (version setting `21.1`): WinCC Unified screens as TIA Portal's own screen files with groups, layers,
+>   widgets and faceplates, HWD hardware files, PLC alarm text lists (export), **Validate Project**, and the `.s7dcl` texts of
+>   V21.1. With TIA Portal V21 and V21.1 on one computer, the version setting decides which TIA Portal the extension sees.
 >
 > The Windows user running VS Code must be a member of the **Siemens TIA Openness** user group. See [Adding users to the Siemens TIA Openness user group](https://docs.tia.siemens.cloud/r/en-us/v20/tia-portal-openness-api-for-automation-of-engineering-workflows/basics/installation/adding-users-to-the-siemens-tia-openness-user-group) for details.
 
@@ -357,6 +360,7 @@ When you run `CMsoft Import for TiaPortal: Prepare Workspace` (PRO; connecting a
 | `tiaImport.showImportExportDetails`       | Show detailed import/export messages plus wrapper and TIA Openness warnings/errors in the output log                                                                                                                                                                                                                                                                                     | `false`            |
 | `tiaImport.importProgress.itemsPerSecond` | Speed multiplier for the time-based import progress model used by project/device/category and category HW Config imports.`1.0` uses the built-in weighted calibration plus a 10% safety buffer; increase it if your TIA exports are faster, decrease it if they are slower.                                                                                                            | `1`                |
 | `tiaImport.hmi.readThreads`               | How many threads read the tags and alarms of a WinCC Unified HMI at once (1 – 4). 2 reads about 1.3 – 1.6 times as fast as 1 and the TIA Portal window stays responsive; 1 reads one object after the other; 3 – 4 help only when TIA Portal runs without its window                                                                                                                  | `2`                |
+| `tiaImport.hmi.unifiedScreenFormat`       | TIA Portal V21.1: WinCC Unified screens as TIA Portal's own screen files (`yaml`: `<screen>.screen.hmi.yml` with groups and layers) or as JSON (`json`); V17 - V21 always JSON                                                                                                                                                                                                        | `yaml`             |
 | `tiaImport.compileAfterExport`            | Compile PLC software after export (`always` / `ask` / `never`). PRO — in the FREE plan it acts as `never`; compile with **Compile PLC Software**                                                                                                                                                                                                                          | `ask`              |
 | `tiaImport.autoExportCrossReferences`     | Generate cross-reference dump after import (`always` / `ask` / `never`). In `ask` mode the prompt is shown **per PLC** when the dump is about to start and auto-skips after **5 s** if you don't respond. ⚠️ Building the table can take **several minutes — 10 min+ on large PLCs** because TIA Portal computes it itself. Default is therefore `ask`. | `ask`              |
 
@@ -463,7 +467,7 @@ Controlled by `tiaImport.udtExportFormat` (applies to PLC data types):
 VS Code
   └─ CMsoft Import for TiaPortal      the extension and its .NET Framework wrapper, in-process
        └─ TIA Portal Openness API     Siemens.Engineering, installed with TIA Portal
-            └─ TIA Portal V17 – V21   on the same computer
+            └─ TIA Portal V17 – V21.1 on the same computer
 ```
 
 The extension runs inside VS Code and talks to TIA Portal on the same computer through the official **Siemens TIA Portal Openness API**, loaded in-process by a .NET Framework wrapper that ships with the extension. That is why it works on Windows only and needs the Openness option of TIA Portal and a Windows account in the *Siemens TIA Openness* group.
