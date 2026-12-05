@@ -3,7 +3,7 @@
 🌐 **[www.cmsoft.com.pl](https://www.cmsoft.com.pl)** — all CMsoft extensions, the shop and contact
 
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-4.14.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-4.15.0-blue)](CHANGELOG.md)
 <!-- /VERSION-BADGE -->
 
 [![VS Code](<https://img.shields.io/badge/VS%20Code-%3E%3D1.95.0-blue?logo=visualstudiocode>)](https://code.visualstudio.com/)
@@ -361,6 +361,7 @@ When you run `CMsoft Import for TiaPortal: Prepare Workspace` (PRO; connecting a
 | `tiaImport.importProgress.itemsPerSecond` | Speed multiplier for the time-based import progress model used by project/device/category and category HW Config imports.`1.0` uses the built-in weighted calibration plus a 10% safety buffer; increase it if your TIA exports are faster, decrease it if they are slower.                                                                                                            | `1`                |
 | `tiaImport.hmi.readThreads`               | How many threads read the tags and alarms of a WinCC Unified HMI at once (1 – 4). 2 reads about 1.3 – 1.6 times as fast as 1 and the TIA Portal window stays responsive; 1 reads one object after the other; 3 – 4 help only when TIA Portal runs without its window                                                                                                                  | `2`                |
 | `tiaImport.hmi.unifiedScreenFormat`       | TIA Portal V21.1: WinCC Unified screens as TIA Portal's own screen files (`yaml`: `<screen>.screen.hmi.yml` with groups and layers) or as JSON (`json`); V17 - V21 always JSON                                                                                                                                                                                                        | `yaml`             |
+| `tiaImport.hmi.skipScreens`               | WinCC Unified screens the HMI import of this workspace leaves out (names or `<device>/<screen>`, `*` and `?` as wildcards) - e.g. a screen whose import makes TIA Portal close itself (button **Leave This Screen Out**). Workspace settings only                                                                                                                                     | `[]`               |
 | `tiaImport.compileAfterExport`            | Compile PLC software after export (`always` / `ask` / `never`). PRO — in the FREE plan it acts as `never`; compile with **Compile PLC Software**                                                                                                                                                                                                                          | `ask`              |
 | `tiaImport.autoExportCrossReferences`     | Generate cross-reference dump after import (`always` / `ask` / `never`). In `ask` mode the prompt is shown **per PLC** when the dump is about to start and auto-skips after **5 s** if you don't respond. ⚠️ Building the table can take **several minutes — 10 min+ on large PLCs** because TIA Portal computes it itself. Default is therefore `ask`. | `ask`              |
 

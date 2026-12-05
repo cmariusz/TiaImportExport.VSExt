@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 
 ---
 
+## [4.15.0] - 2026-12-05
+
+### Added
+
+- **Leave HMI screens out of an import** — when TIA Portal closes itself while it reads a WinCC Unified screen, the message offers **Leave This Screen Out**: the screen is left out of the HMI imports of this workspace, and the other screens are imported. The list is the Workspace setting `tiaImport.hmi.skipScreens` (screen names, `*` and `?` as wildcards), so every workspace has its own. AI tools: `tia_export_device` takes `skipScreens`, and `startAtScreen` to go on from a given screen.
+
+### Changed
+
+- **HMI screens are exported last** — the HMI tags, connections, alarms, lists and scripts are exported first. If the export of a screen fails, everything else is already in the workspace.
+
+### Fixed
+
+- **Paths a few characters over 260** — imports and exports still failed with *The specified path, file name, or both are too long* when a path was only a little too long, for example because of deep block groups and long block names. The short link the extension uses for long paths now starts at the device folder and is used whenever it makes a path shorter; tag tables saved as Excel workbooks no longer fail close to the limit. If the part of a path inside the device folder alone is longer than about 200 characters, shorten the names of the deepest groups or blocks.
+- **TIA Portal V21 closed itself during an HMI export** — this happened on a WinCC Unified screen with a faceplate or dynamic widget whose interface property has a tag dynamization with a range or bit table. The entries of such tables are no longer exported, and a warning names them: check them in TIA Portal. If TIA Portal still closes on a screen, the message names the screen and explains how to export the rest without it.
+- **License check-in** — closing or reloading a VS Code window was not reported to the license server, and with several windows open only one of them checked in every two hours. Now every window checks in at its start and every two hours, and reports when it closes, as the privacy policy describes.
+
 ## [4.14.0] - 2026-11-30
 
 ### Added
