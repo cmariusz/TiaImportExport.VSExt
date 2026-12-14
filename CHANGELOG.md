@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 
 ---
 
+## [4.16.0] - 2026-12-14
+
+### Fixed
+
+- **The `.tia` folder could end up in Git** — it holds the port and token of the MCP server and the CLI bridge and the local audit log. With CMsoft Viewer for TiaPortal installed, its `.gitignore` could leave these files out. Git now always ignores the whole folder, and the cache folder `TiaExport/.tia-cache` too, also without Prepare Workspace.
+
 ## [4.15.0] - 2026-12-05
 
 ### Added
