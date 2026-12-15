@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 
 ---
 
+## [4.17.0] - 2026-12-16
+
+### Added
+
+- **HWD as an HW format (TIA Portal V21.1)** — the row **Format HW** of the Connection view now offers **HWD (YAML)**. **Import HW Configuration** then writes the HWD document of the project, and the commands of a device or a device category write one HWD document per device into its HW folder. The questions **I/O channels**, **Addresses**, **Network configuration** and **Subnets** choose what the documents keep; TIA Portal assigns what is left out when it imports the document. TIA Portal V21.1 does not export some devices as HWD yet (HMI panels, SCALANCE, SIMOCODE, some CPUs) and imports an HWD document only into an empty project. AI tools: `tia_export_hw_config` with `format: "hwd"`, the include options and `device`.
+- **OPC UA server and client** — **Import OPC UA Configuration** (context menu of a PLC) writes the OPC UA configuration of the PLC to `OpcUa/<PLC>.opcua.json`: the server and client settings (on / off, port, sessions, intervals, security policies, ...), the server interfaces with their nodesets, the reference namespaces (listed), the SIMATIC server interfaces, the access control (TIA Portal V21 and newer) and the client interfaces with their read, write and method lists (TIA Portal V21.1). **Export to TIA Portal: OPC UA Configuration** shows the changes and writes them in one step - as a warning when something is deleted. The permissions for the namespace of a new server interface can be given in the same file, and after writing every permission is as the file says. The password of a client connection is typed in VS Code and never stored. AI tools: `tia_export_opcua`, `tia_import_opcua`. PRO.
+- **Users, user groups and roles** — **Import Users and Roles** (menu of the project view) writes the users, user groups and roles of the project to `Security/<project>.users.json`: project users with their roles, the anonymous user, UMC user groups and users, custom roles with their device function rights, the password policy, and for reference the system roles and the rights each device offers. **Export to TIA Portal: Users and Roles** shows the changes and writes them in one step; the first password of a new user is typed in VS Code and never stored. AI tools: `tia_export_users`, `tia_import_users` - the user always confirms the write. PRO.
+
+### Changed
+
+- **Export to TIA Portal: Network File** — when the file removes modules or replaces devices, the question before the write is a warning and says how many.
+
+### Fixed
+
+- **Export to TIA Portal: Network File** — the question before the write listed the planned changes by internal names ("1 setIpAddress"); it names them in words again ("1 IP addresses", "3 modules plugged").
+- **Log Details had no visible effect** — the switch in the Connection view and the setting `tiaImport.showImportExportDetails` turned on detail lines the Output channel does not show at its default level, and a value in the workspace settings kept the switch from changing anything. With Log Details on, the details now appear in the log, and the switches of the Connection view change the setting where it is defined.
+
 ## [4.16.0] - 2026-12-14
 
 ### Fixed
