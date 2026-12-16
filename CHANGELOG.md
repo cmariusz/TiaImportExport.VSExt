@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 
 ---
 
+## [4.18.0] - 2026-12-16
+
+### Fixed
+
+- **Classic WinCC panels needed WinCC Unified** — with TIA Portal V21 or newer installed without WinCC Unified, the HMI imports (also `tia_export_device`) and **Compile HMI** of a Comfort, Basic or Advanced panel stopped with *Siemens.Engineering.WinCCUnified … not found*, and so did **Export HMI to TIA Portal** on a folder of such a panel. Classic panels no longer need WinCC Unified, and WinCC Unified panels and the project structure no longer need classic WinCC. A command that needs an HMI product this TIA Portal does not have says which one to install.
+- **TIA Portal closed itself on a classic WinCC tag table or screen** — **Export HMI to TIA Portal** let TIA Portal close itself (unsaved changes lost) when a tag of a tag table had a data type or a connection the HMI device does not have, or when a screen had another size than the screens of the device. Such a file is now left out with a message that names the tag or the sizes; correct it and export it again.
+- **Classic WinCC screen buttons that open a new screen** — a screen whose button opens a screen created later in the same **Export HMI to TIA Portal** kept an invalid link. It is now written once more at the end, so the link works.
+
 ## [4.17.0] - 2026-12-16
 
 ### Added
