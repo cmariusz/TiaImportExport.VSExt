@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 
 ---
 
+## [4.21.0] - 2026-12-28
+
+### Removed
+
+- **The library file of the project library** — **Import Project Library Types** and `tia_export_library` no longer write the whole library as TIA Portal's binary library file (`Library/<project>.zal21_1` with `Library/_library.json`), and the way back, **Export to TIA Portal: Library File** and `tia_import_library`, is gone too: such a file cannot be read or edited outside TIA Portal. To take faceplates to another project use a global library in TIA Portal. The files 4.19.0 and 4.20.0 wrote can be deleted.
+
+### Changed
+
+- **`tia_export_library`** writes the types of the project library as text files only (TIA Portal V21.1: blocks, PLC data types, WinCC Unified script modules). WinCC Unified faceplates have no file format in TIA Portal; the answer names them with their versions (`withoutFileFormat`), and so does the output of the command.
+
 ## [4.20.0] - 2026-12-28
 
 ### Fixed
