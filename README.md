@@ -3,7 +3,7 @@
 🌐 **[www.cmsoft.com.pl](https://www.cmsoft.com.pl)** — all CMsoft extensions, the shop and contact
 
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-4.18.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-4.19.0-blue)](CHANGELOG.md)
 <!-- /VERSION-BADGE -->
 
 [![VS Code](<https://img.shields.io/badge/VS%20Code-%3E%3D1.95.0-blue?logo=visualstudiocode>)](https://code.visualstudio.com/)
@@ -34,7 +34,7 @@
 | Compile the PLC or HMI software (**Compile PLC Software**, **Compile HMI**), compile errors in the PROBLEMS panel       | ✅                             | ✅           |
 | Compile after export (Always / Ask), the import → compile loop `tia_fix_compile_errors`                                          | ⛔                             | ✅           |
 | Hardware configuration — import from and export to TIA Portal (XML, AutomationML, network file)                                    | ⛔                             | ✅           |
-| Software Units, HMI, project library types, languages and project texts                                                             | ⛔                             | ✅           |
+| Software Units, HMI, project library, languages and project texts                                                                   | ⛔                             | ✅           |
 | Cross-references, download to PLC                                                                                                   | ⛔                             | ✅           |
 | Copilot Language Model tools (`tia_*`) and the `@tia` chat participant                                                          | ⛔                             | ✅           |
 | MCP server for AI agents                                                                                                            | FREE operations only           | ✅           |
@@ -119,16 +119,16 @@ The block viewer and web preview generator were moved to the separate **[CMsoft 
 
 ### Copilot / AI Agent Integration
 
-The extension exposes **34 Language Model Tools** (prefix `tia_`) plus a `@tia` chat participant, so GitHub Copilot (and any other VS Code LM-tool consumer) can drive TIA Portal end-to-end without manual clicks:
+The extension exposes **36 Language Model Tools** (prefix `tia_`) plus a `@tia` chat participant, so GitHub Copilot (and any other VS Code LM-tool consumer) can drive TIA Portal end-to-end without manual clicks:
 
 - **Connection / discovery** — `tia_connect`, `tia_disconnect`, `tia_list_projects`, `tia_select_project`, `tia_refresh`, `tia_list_devices`, `tia_list_blocks`
-- **Pull from TIA → workspace** — `tia_export_block`, `tia_export_device` (also the HMI software of a device: WinCC Unified screens, tag tables, alarms, logs, connections and runtime settings as JSON, lists and script modules; classic WinCC as SimaticML), `tia_export_project` (entire project), `tia_export_hw_config` (per-device or project-wide HW Config; honours `tiaImport.hwConfigFormat`; `format: "network"` = one network file of the project; `format: "hwd"` = TIA Portal V21.1 HWD documents with the include options), `tia_export_opcua` (OPC UA server and client of a PLC), `tia_export_users` (users, user groups and roles), `tia_export_cfc_charts` (CFC charts: one `.cfc.xml` per chart in the chart groups of TIA Portal)
-- **Push workspace → TIA** — `tia_import_file`, `tia_import_folder` (blocks, tags, UDTs, watch tables; the HMI files of WinCC Unified and classic WinCC), `tia_import_unit` (complete Software Unit), `tia_import_cfc_charts` (CFC chart files back into the PLC, checked before and read back after the import), `tia_check_cfc_charts` (the same check of chart files without exporting them), `tia_import_hw_config` (HW Config XML/AML, network files `*.network.json` and HWD documents — required for HW; `tia_import_file` does not handle HW), `tia_import_opcua` (an `*.opcua.json` into its PLC), `tia_import_users` (an `*.users.json` into the project; the user always confirms, passwords are typed locally)
+- **Pull from TIA → workspace** — `tia_export_block`, `tia_export_device` (also the HMI software of a device: WinCC Unified screens, tag tables, alarms, logs, connections and runtime settings as JSON, lists and script modules; classic WinCC as SimaticML), `tia_export_project` (entire project), `tia_export_hw_config` (per-device or project-wide HW Config; honours `tiaImport.hwConfigFormat`; `format: "network"` = one network file of the project; `format: "hwd"` = TIA Portal V21.1 HWD documents with the include options), `tia_export_opcua` (OPC UA server and client of a PLC), `tia_export_users` (users, user groups and roles), `tia_export_library` (TIA Portal V21.1, the project library: its types as files, and with WinCC Unified faceplates the whole library as TIA Portal's library file), `tia_export_cfc_charts` (CFC charts: one `.cfc.xml` per chart in the chart groups of TIA Portal)
+- **Push workspace → TIA** — `tia_import_file`, `tia_import_folder` (blocks, tags, UDTs, watch tables; the HMI files of WinCC Unified and classic WinCC), `tia_import_unit` (complete Software Unit), `tia_import_cfc_charts` (CFC chart files back into the PLC, checked before and read back after the import), `tia_check_cfc_charts` (the same check of chart files without exporting them), `tia_import_hw_config` (HW Config XML/AML, network files `*.network.json` and HWD documents — required for HW; `tia_import_file` does not handle HW), `tia_import_opcua` (an `*.opcua.json` into its PLC), `tia_import_users` (an `*.users.json` into the project; the user always confirms, passwords are typed locally), `tia_import_library` (TIA Portal V21.1: a library file into the project library, faceplates included)
 - **Languages & project texts** — `tia_get_project_languages` (language settings), `tia_export_project_texts` (project texts to xlsx for translation), `tia_import_project_texts` (re-import translated xlsx into the same project)
 - **Compile loop** — `tia_compile`, `tia_get_problems`, `tia_fix_compile_errors` (orchestrates import → compile → diagnostics until clean or `tiaImport.lmTools.maxFixIterations` is reached) — for PLC software and WinCC Unified HMI devices
 - **Download to PLC** — `tia_download_to_plc` (loads changed software / full program / hardware+software into the physical PLC; **disabled by default** — requires `tiaImport.lmTools.allowPlcDownload`)
 - **Analysis** — `tia_export_cross_references` (full PLC cross-reference dump to JSONL/CSV, including unused symbols)
-- **Tag export to WinCC** — `tia_export_wincc_tags` (the SIMATIC SCADA export file of a PLC, as *Export to SIMATIC SCADA* in TIA Portal: PLC tags, data blocks, PLC data types and alarms for WinCC classic; WinCC Classic Import takes the tags into Tag Management with `wincc_import_tia_tags`)
+- **Tag export to WinCC** — `tia_export_wincc_tags` (the SIMATIC SCADA export file of a PLC, as *Export to SIMATIC SCADA* in TIA Portal: PLC tags, data blocks, PLC data types and alarms for WinCC classic; WinCC Classic Import takes the tags into Tag Management with `wincc_import_tia_tags`; TIA Portal V21.1 does not offer this export through Openness — there use *Export to SIMATIC SCADA* in TIA Portal and import that file)
 
 Imports that overwrite existing TIA objects show a confirmation dialog unless `tiaImport.lmTools.autoConfirmImports` is enabled. `tia_download_to_plc` always asks for confirmation and is blocked entirely until `tiaImport.lmTools.allowPlcDownload` is enabled — a download can stop the CPU and overwrite the running program. When TIA Portal must reinitialize data blocks for a download (their values, retain data included, go back to the start values), the row **DB Reinit on Download** of the Connection view (`tiaImport.lmTools.reinitializeDataBlocks`) decides: **Never**, **Ask** (default — you are asked in VS Code) or **Always**. The chat participant `@tia` is registered as `tia.assistant` and has the same toolset available.
 
@@ -169,7 +169,7 @@ Use `import_blocks` / `tia_import_blocks` to pull blocks from TIA Portal into th
 
 ### MCP Server (for AI agents)
 
-The extension runs a built-in **MCP server** (Model Context Protocol, Streamable HTTP) that exposes the same 34 `tia_*` tools to any MCP client — VS Code Copilot, Claude Desktop, Cursor or custom agents.
+The extension runs a built-in **MCP server** (Model Context Protocol, Streamable HTTP) that exposes the same 36 `tia_*` tools to any MCP client — VS Code Copilot, Claude Desktop, Cursor or custom agents.
 
 **The server is enabled by default** (`tiaImport.mcp.enabled`) and starts with the extension. While running, it writes `.tia/mcp.json` (workspace + extension global storage) with the endpoint URL and a per-session bearer token:
 

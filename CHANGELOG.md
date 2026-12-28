@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 
 ---
 
+## [4.19.0] - 2026-12-28
+
+### Added
+
+- **The project library with its faceplates, in both directions (TIA Portal V21.1)** — TIA Portal has no file format for WinCC Unified faceplate types, so **Import Project Library Types** now writes the project library as TIA Portal's own library file too when it has such types: `Library/<project>.zal21_1` with every type of the library, and beside it `Library/_library.json`, which lists the types with their versions and the types they use. A library that did not change keeps its file. **Export to TIA Portal: Library File** (right-click the library file, `_library.json` or the `Library` folder) compares it with the project library, shows the planned changes and adds the types and versions the project does not have — faceplates with the script modules and PLC data types they use. Nothing is deleted. With TIA Portal V17 - V21 the import of the library types works as before. AI tools: `tia_export_library`, `tia_import_library`. PRO.
+
+### Fixed
+
+- **Faceplates were imported as empty files (TIA Portal V21.1)** — the import of the project library wrote an `.xml` file for each WinCC Unified faceplate type that held only its version, author and comment. Such files are no longer written, and the import removes the ones it wrote earlier; the faceplates are in the library file.
+- **Tag export to WinCC in TIA Portal V21.1** — `tia_export_wincc_tags` said the add-on "SIMATIC SCADA export" was not installed, also when it was. TIA Portal V21.1 does not offer this export through Openness, even with the add-on installed. The answer now says so and names the way around it: in TIA Portal right-click the PLC > **Export to SIMATIC SCADA**, then give that zip to the WinCC add-on (`wincc_import_tia_tags`, `filePath`).
+
 ## [4.18.0] - 2026-12-16
 
 ### Fixed
