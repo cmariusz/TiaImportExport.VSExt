@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 
 ---
 
+## [4.20.0] - 2026-12-28
+
+### Fixed
+
+- **A data block in an `.scl` file stopped the export of its folder** — **Check and overwrite differences** (and `tia_import_folder`, which compares by default) turns the block of TIA Portal into source text first, and TIA Portal writes a data block only into a `.db` file. The comparison used the extension of your file, so a folder with an existing data block kept as `.scl` ended with *Sources from DB can only be exported when the target file has the extension '.db'*. Such a block is now compared like any other: skipped when it is identical, otherwise replaced.
+
 ## [4.19.0] - 2026-12-28
 
 ### Added
